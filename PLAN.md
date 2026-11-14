@@ -13,7 +13,7 @@ Start a timed study session, choose a building type, and review cards. If I fini
 - [x] Step 4: Save data (store the city, including building type, working or broken, and cards reviewed, in a file outside the add-on folder)
 
 ### Phase 3: The city
-- [ ] Step 5: Isometric city (grid, a few placeholder building types, working and broken versions, automatic placement)
+- [x] Step 5: Isometric city (grid, a few placeholder building types, working and broken versions, automatic placement)
 
 ### Phase 4: Distraction detection (MVP complete)
 - [ ] Step 6: Detect the front window (Windows)

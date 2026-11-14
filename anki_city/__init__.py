@@ -5,14 +5,21 @@ from aqt.qt import QAction
 from .session_window import SessionWindow
 from .city_window import CityWindow
 
-session_window = None 
+session_window = None
+city_window = None
+
+# redraws the city if it's open so new buildings show up without reopening the window
+def refresh_city():
+    if city_window is not None:
+        city_window.view.update()
 
 # function that opens a new window when the user clicks the add on in the tools menu
 def open_session_window():
     global session_window
     if session_window is None:
         session_window = SessionWindow(mw)
-        
+        qconnect(session_window.session_finished, refresh_city)
+
     session_window.show() # use show so Anki isn't locked and I can still study while the session window is open
     session_window.raise_()
     session_window.activateWindow() 
@@ -21,8 +28,6 @@ def open_session_window():
 def on_card_answered(reviewer, card, ease):
     if session_window is not None:
         session_window.record_answer()
-
-city_window = None
 
 # function that opens the city window
 def open_city_window():

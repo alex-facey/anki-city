@@ -1,8 +1,16 @@
 from aqt.qt import QWidget, QDialog, QVBoxLayout, QPainter, QColor, QPointF, QPolygonF
 from .storage import list_buildings
+
 TILE_W = 80
 TILE_H = 40
-MAX_BUILDING_H = 80   # tallest building
+MAX_BUILDING_H = 90   # tallest building
+
+# map each building name to a color and height for drawing
+BUILDING_STYLES = {
+    "Nexus Tower":    (QColor(255, 0, 200), 70),
+    "Arasaka Spire":  (QColor(255, 220, 0), 90),
+    "Chrome Citadel": (QColor(0, 255, 140), 50),
+}
 
 
 class CityView(QWidget):
@@ -31,7 +39,13 @@ class CityView(QWidget):
             row, col = divmod(i, grid_size)
             x = origin_x + (col - row) * TILE_W / 2
             y = origin_y + (col + row) * TILE_H / 2
-            self.draw_building(painter, x, y, 50, QColor(255, 0, 200))
+            color, height = BUILDING_STYLES.get(b["building"], (QColor(150, 150, 150), 50))
+
+            if b["broken"]:
+                color = QColor(90, 90, 90)
+                height = height * 0.5  # broken buildings are half height
+            
+            self.draw_building(painter, x, y, height, color)
 
 
 
@@ -80,6 +94,8 @@ class CityWindow(QDialog):
         self.resize(600, 400)
 
         layout = QVBoxLayout(self)
-        layout.addWidget(CityView())
+        # kept on self so __init__.py can tell it to redraw when a session ends
+        self.view = CityView()
+        layout.addWidget(self.view)
 
         

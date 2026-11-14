@@ -21,3 +21,6 @@
 - to save user data in the seperate individualized profile folder and not the universal add on folder
 - json.load/json.dump with with open(...). Use "r" to read and "w" to write/replace
 - load, change, and saving json type files and also handling filedoesnt exist
+- resort to AI to make visulas im not creative
+- Custom drawings override paintEvent. Qt calls it and update() asks Qt to redraw
+- dictionary lookups with get(key, default), so a default building wil lappear if error basicall
