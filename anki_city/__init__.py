@@ -3,6 +3,7 @@ from aqt import mw, gui_hooks
 from aqt.utils import qconnect
 from aqt.qt import QAction
 from .session_window import SessionWindow
+from .city_window import CityWindow
 
 session_window = None 
 
@@ -21,15 +22,35 @@ def on_card_answered(reviewer, card, ease):
     if session_window is not None:
         session_window.record_answer()
 
+city_window = None
+
+# function that opens the city window
+def open_city_window():
+    global city_window
+    if city_window is None:
+        city_window = CityWindow(mw)
+    
+    city_window.show()
+    city_window.raise_()
+    city_window.activateWindow()
+
+# group both items under one Anki City submenu inside Tools so they don't clutter the menu
+city_menu = mw.form.menuTools.addMenu("Anki City")
+
 # create a qaction action that is a command the user can use, its parent is the main mw window becuase if it wasnt attached then the action would be disregarded
-action = QAction("Anki City", mw)
+action = QAction("Start Session", mw)
 
 # connect the action to the function so upon click the function executes
 # this is a signals and slot connection from qt
 qconnect(action.triggered, open_session_window)
 
-# add the action to the tools menu inside the main windows layout("form" holds all the widgets inside the window)
-mw.form.menuTools.addAction(action)
+# add the action to the Anki City submenu
+city_menu.addAction(action)
+
+# city view menu itm
+city_action = QAction("View City", mw)
+qconnect(city_action.triggered, open_city_window)
+city_menu.addAction(city_action)
 
 # register the hook
 gui_hooks.reviewer_did_answer_card.append(on_card_answered)
