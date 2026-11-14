@@ -1,5 +1,6 @@
 import json
 import os
+
 from aqt import mw
 from datetime import datetime
 
@@ -37,3 +38,13 @@ def count_buildings():
        count += session["count"]
 
     return count
+
+def list_buildings():
+    data = load_city()
+
+    buildings = []
+    for session in data["sessions"]:
+        for _ in range(session["count"]):
+            buildings.append({"building": session["building"], "broken": session["broken"]})
+    
+    return buildings

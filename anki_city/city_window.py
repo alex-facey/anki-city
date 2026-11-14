@@ -1,4 +1,8 @@
 from aqt.qt import QWidget, QDialog, QVBoxLayout, QPainter, QColor, QPointF, QPolygonF
+from .storage import list_buildings
+TILE_W = 80
+TILE_H = 40
+MAX_BUILDING_H = 80   # tallest building
 
 
 class CityView(QWidget):
@@ -6,19 +10,68 @@ class CityView(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setBrush(QColor(0, 200, 255))
+        buildings = list_buildings()
+        
+        grid_size = 6
+        while grid_size * grid_size < len(buildings):
+            grid_size += 1
 
-        cx = self.width() / 2
-        cy = self.height() / 2
-        w = 80
-        h = w / 2
+        origin_x = self.width() / 2
+        total_h = grid_size * TILE_H + MAX_BUILDING_H
+        origin_y = (self.height() - total_h) / 2 + MAX_BUILDING_H + TILE_H / 2
 
+
+        for row in range(grid_size):
+            for col in range(grid_size):
+                x = origin_x + (col - row) * TILE_W / 2
+                y = origin_y + (col + row) * TILE_H / 2
+                self.draw_tile(painter, x, y)
+
+        for i, b in enumerate(buildings):
+            row, col = divmod(i, grid_size)
+            x = origin_x + (col - row) * TILE_W / 2
+            y = origin_y + (col + row) * TILE_H / 2
+            self.draw_building(painter, x, y, 50, QColor(255, 0, 200))
+
+
+
+    def draw_tile(self, painter, cx, cy):
         diamond = QPolygonF([
-            QPointF(cx, cy - h / 2),
-            QPointF(cx + w / 2, cy),
-            QPointF(cx, cy + h / 2),
-            QPointF(cx - w / 2, cy),
-        ])
+                    QPointF(cx, cy - TILE_H / 2),
+                    QPointF(cx + TILE_W / 2, cy),
+                    QPointF(cx, cy + TILE_H / 2),
+                    QPointF(cx - TILE_W / 2, cy),
+                ])
+        
         painter.drawPolygon(diamond)
+
+    # AI GENERATED
+    def draw_building(self, painter, cx, cy, height, color):
+        w = TILE_W * 0.6 / 2   # half the building's width
+        h = TILE_H * 0.6 / 2   # half the building's depth
+
+        # left face, darkest
+        painter.setBrush(color.darker(160))
+        painter.drawPolygon(QPolygonF([
+            QPointF(cx - w, cy), QPointF(cx, cy + h),
+            QPointF(cx, cy + h - height), QPointF(cx - w, cy - height),
+        ]))
+
+        # right face, a bit darker
+        painter.setBrush(color.darker(120))
+        painter.drawPolygon(QPolygonF([
+            QPointF(cx + w, cy), QPointF(cx, cy + h),
+            QPointF(cx, cy + h - height), QPointF(cx + w, cy - height),
+        ]))
+
+        # roof, full colour, a diamond lifted up by height
+        painter.setBrush(color)
+        painter.drawPolygon(QPolygonF([
+            QPointF(cx, cy - h - height), QPointF(cx + w, cy - height),
+            QPointF(cx, cy + h - height), QPointF(cx - w, cy - height),
+        ]))
+
+
 
 class CityWindow(QDialog):
     def __init__(self, parent):
@@ -28,5 +81,5 @@ class CityWindow(QDialog):
 
         layout = QVBoxLayout(self)
         layout.addWidget(CityView())
-        
+
         
