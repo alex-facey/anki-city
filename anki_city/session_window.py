@@ -3,6 +3,7 @@ from aqt import mw
 from aqt.utils import showInfo, qconnect
 from aqt.qt import QDialog, QSpinBox, QComboBox, QCheckBox, QPushButton, QFormLayout, QLabel, QTimer, pyqtSignal
 from .storage import save_session, count_buildings
+from .focus import get_front_window_title
 
 # define a new class that is a window that will be opened when the user clicks the add on in the tools menu
 class SessionWindow(QDialog):
@@ -80,7 +81,8 @@ class SessionWindow(QDialog):
         self.seconds_left -= 1
         mins, secs = divmod(self.seconds_left, 60)
         self.time_label.setText(f"Time Remaining: {mins:02d}:{secs:02d}")
-
+        front_window = get_front_window_title()
+        print(front_window)
         
         if self.seconds_left <= 0:
             self.finish_session() # call the finish session function to do any cleanup or final actions

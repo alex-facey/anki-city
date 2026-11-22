@@ -23,4 +23,7 @@
 - load, change, and saving json type files and also handling filedoesnt exist
 - resort to AI to make visulas im not creative
 - Custom drawings override paintEvent. Qt calls it and update() asks Qt to redraw
-- dictionary lookups with get(key, default), so a default building wil lappear if error basicall
+- dictionary lookups with get(key, default), so a default building wil lappear if error basically
+- cytpes is a pyhton library to bridge C functions in windows
+- windows gives every window a handle whicih is its iD and to get infor about that window like the tile for example you to pass it back to windows
+- some C functions don't return text instead you give them an empty buffer that they write into and you read it with buffer.value
