@@ -17,7 +17,7 @@ Start a timed study session, choose a building type, and review cards. If I fini
 
 ### Phase 4: Distraction detection (MVP complete)
 - [x] Step 6: Detect the front window (Windows)
-- [ ] Step 7: Fail rule (with deep focus on, a listed distraction fails the session and places a broken building)
+- [x] Step 7: Fail rule (with deep focus on, a listed distraction fails the session and places a broken building)
 
 ### Phase 5: Polish and release
 - [ ] Step 8: Custom settings window (batch size, distraction list, deep focus default) that opens from the Config button, plus config.md explaining each setting

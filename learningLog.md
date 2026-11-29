@@ -27,3 +27,5 @@
 - cytpes is a pyhton library to bridge C functions in windows
 - windows gives every window a handle whicih is its iD and to get infor about that window like the tile for example you to pass it back to windows
 - some C functions don't return text instead you give them an empty buffer that they write into and you read it with buffer.value
+- addings lists to the settigns config file
+- return ends current run of the function timer.stop ends the future runs of the function

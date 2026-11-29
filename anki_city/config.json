@@ -1,3 +1,4 @@
 {
-    "batch_size": 10
+    "batch_size": 10,
+    "distractions": ["Discord", "YouTube", "Spotify", "Netflix"]
 }

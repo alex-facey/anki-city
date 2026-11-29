@@ -3,7 +3,7 @@ from aqt import mw
 from aqt.utils import showInfo, qconnect
 from aqt.qt import QDialog, QSpinBox, QComboBox, QCheckBox, QPushButton, QFormLayout, QLabel, QTimer, pyqtSignal
 from .storage import save_session, count_buildings
-from .focus import get_front_window_title
+from .focus import get_front_window_title, is_distraction
 
 # define a new class that is a window that will be opened when the user clicks the add on in the tools menu
 class SessionWindow(QDialog):
@@ -61,6 +61,7 @@ class SessionWindow(QDialog):
     # start timer function, reads inputs at start so any changes dont effect already started session
     def start_session(self):
         config = mw.addonManager.getConfig(__name__)
+        self.distractions = config["distractions"]
         self.batch_size = config["batch_size"]
         self.cards_reviewed = 0
         self.cards_label.setText("Cards Reviewed: 0")
@@ -82,7 +83,9 @@ class SessionWindow(QDialog):
         mins, secs = divmod(self.seconds_left, 60)
         self.time_label.setText(f"Time Remaining: {mins:02d}:{secs:02d}")
         front_window = get_front_window_title()
-        print(front_window)
+        if self.deep_focus_enabled and is_distraction(front_window, self.distractions):
+            self.fail_session()
+            return 
         
         if self.seconds_left <= 0:
             self.finish_session() # call the finish session function to do any cleanup or final actions
@@ -96,7 +99,17 @@ class SessionWindow(QDialog):
         self.session_finished.emit()
 
         showInfo(f"Session complete! You reviewed {self.cards_reviewed} cards and built {total_buildings} {self.session_building}{'s' if total_buildings != 1 else ''}")
-    
+
+    def fail_session(self):
+        self.timer.stop()
+        self.set_inputs_enabled(True)
+        self.time_label.setText("Session failed")
+        save_session(self.session_building, 1,  self.cards_reviewed, broken=True)
+        self.city_label.setText(f"Your city: {count_buildings()} buildings")
+        self.session_finished.emit()
+
+        showInfo(f"Session Failed, You reviewed {self.cards_reviewed} cards and only built 1 broken {self.session_building}")
+
     # counts every answer including Again, so there's never a reason to grade a card dishonestly to earn more
     def record_answer(self):
         if self.timer.isActive():
