@@ -29,3 +29,4 @@
 - some C functions don't return text instead you give them an empty buffer that they write into and you read it with buffer.value
 - addings lists to the settigns config file
 - return ends current run of the function timer.stop ends the future runs of the function
+- model window: blocks other windows from staying open and in front until its closed  , non modal window: opened with show() and doesnt block anything , openeing  anon modal ove rtop of a modal one gets the non modal one hidden

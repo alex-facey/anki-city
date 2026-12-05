@@ -27,6 +27,8 @@ class SessionWindow(QDialog):
         
         # deep focus checkbox widget
         self.deep_focus = QCheckBox("Deep Focus", self)
+        config = mw.addonManager.getConfig(__name__)
+        self.deep_focus.setChecked(config["deep_focus_default"])
         
         # start button widget
         self.start_button = QPushButton("Start Session", self)

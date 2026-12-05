@@ -1,4 +1,5 @@
 {
     "batch_size": 10,
-    "distractions": ["Discord", "YouTube", "Spotify", "Netflix"]
+    "distractions": ["Discord", "YouTube", "Spotify", "Netflix"],
+    "deep_focus_default": false
 }

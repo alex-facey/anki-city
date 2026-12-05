@@ -4,6 +4,7 @@ from aqt.utils import qconnect
 from aqt.qt import QAction
 from .session_window import SessionWindow
 from .city_window import CityWindow
+from .settings_window import SettingsWindow
 
 session_window = None
 city_window = None
@@ -12,6 +13,11 @@ city_window = None
 def refresh_city():
     if city_window is not None:
         city_window.view.update()
+
+# registered on Anki's answer hook so I can count reviews later
+def on_card_answered(reviewer, card, ease):
+    if session_window is not None:
+        session_window.record_answer()
 
 # function that opens a new window when the user clicks the add on in the tools menu
 def open_session_window():
@@ -24,11 +30,6 @@ def open_session_window():
     session_window.raise_()
     session_window.activateWindow() 
 
-# registered on Anki's answer hook so I can count reviews later
-def on_card_answered(reviewer, card, ease):
-    if session_window is not None:
-        session_window.record_answer()
-
 # function that opens the city window
 def open_city_window():
     global city_window
@@ -38,6 +39,14 @@ def open_city_window():
     city_window.show()
     city_window.raise_()
     city_window.activateWindow()
+
+# function that opens the settings window
+def open_settings_window():
+    settings_window = SettingsWindow(mw)  
+    settings_window.exec()
+
+
+mw.addonManager.setConfigAction(__name__, open_settings_window)
 
 # group both items under one Anki City submenu inside Tools so they don't clutter the menu
 city_menu = mw.form.menuTools.addMenu("Anki City")
@@ -52,7 +61,7 @@ qconnect(action.triggered, open_session_window)
 # add the action to the Anki City submenu
 city_menu.addAction(action)
 
-# city view menu itm
+# city view menu item
 city_action = QAction("View City", mw)
 qconnect(city_action.triggered, open_city_window)
 city_menu.addAction(city_action)
