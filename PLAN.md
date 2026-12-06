@@ -29,7 +29,7 @@ Start a timed study session, choose a building type, and review cards. If I fini
 - Teach me new concepts and assist as I write the code 
 - Come up with feature ideas
 - Build claude.md file 
-- Everything art related, it generated SVG that turns into PNG files for the bulding art and also added in the grid line colour options and got rid of the prior code for the Qpainter buildings, it also the random building slot feature (I still ahd it explain how it was doinge everything)
+- Everything art related, it generated SVG that turns into PNG files for the bulding art, added in the grid line colour options, got rid of the prior code for the Qpainter buildings, added building names, it also added the random building slot feature. (I still ahd it explain how it was doinge everything)
 
 For every step:
 1. AI Explains the concept before any code is written.

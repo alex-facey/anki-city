@@ -19,7 +19,9 @@ class SessionWindow(QDialog):
         self.session_length = QSpinBox(self)
         self.session_length.setRange(1, 120) # set the range of the spinbox
         self.session_length.setValue(30) # set the default value of the spinbox
-        self.session_length.setSuffix(" minutes") 
+        self.session_length.setSuffix(" minutes") # starts at 30 so plural is right at the start
+        # the constructor only runs once, so the suffix needs to update every time the number changes
+        qconnect(self.session_length.valueChanged, self.update_suffix)
 
         # building type widget
         self.building_type = QComboBox(self)
@@ -62,6 +64,13 @@ class SessionWindow(QDialog):
         # label for count of buildings in city
         self.city_label = QLabel(f"Your city: {count_buildings()} buildings", self)
         layout.addRow(self.city_label)
+
+    # Qt passes the new number in as value, so "1 minute" instead of "1 minutes"
+    def update_suffix(self, value):
+        if value == 1:
+            self.session_length.setSuffix(" minute")
+        else:
+            self.session_length.setSuffix(" minutes")
 
     # start timer function, reads inputs at start so any changes dont effect already started session
     def start_session(self):
