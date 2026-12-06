@@ -26,8 +26,10 @@ Start a timed study session, choose a building type, and review cards. If I fini
 ## How I'm using AI
 
 - Build the project plan.
+- Teach me new concepts and assist as I write the code 
 - Come up with feature ideas
 - Build claude.md file 
+- Everything art related, it generated SVG that turns into PNG files for the bulding art and also added in the grid line colour options and got rid of the prior code for the Qpainter buildings, it also the random building slot feature (I still ahd it explain how it was doinge everything)
 
 For every step:
 1. AI Explains the concept before any code is written.
@@ -40,3 +42,6 @@ For every step:
 
 - Week, month, and year views of the city
 - Download a PNG picture of the city 
+- Bigger bank of buildings in different styles (not just cyberpunk), grouped by style in the building dropdown so you can mix and match
+- Style the session and settings windows
+- Setting for where new buildings go: random free spot, first free spot (row by row), choose

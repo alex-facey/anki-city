@@ -21,7 +21,7 @@
 - to save user data in the seperate individualized profile folder and not the universal add on folder
 - json.load/json.dump with with open(...). Use "r" to read and "w" to write/replace
 - load, change, and saving json type files and also handling filedoesnt exist
-- resort to AI to make visulas im not creative
+- resort to AI to make visuals im not creative
 - Custom drawings override paintEvent. Qt calls it and update() asks Qt to redraw
 - dictionary lookups with get(key, default), so a default building wil lappear if error basically
 - cytpes is a pyhton library to bridge C functions in windows
@@ -30,3 +30,6 @@
 - addings lists to the settigns config file
 - return ends current run of the function timer.stop ends the future runs of the function
 - model window: blocks other windows from staying open and in front until its closed  , non modal window: opened with show() and doesnt block anything , openeing  anon modal ove rtop of a modal one gets the non modal one hidden
+- the random building spot must be saved rather than picked while drawing becuase the city is redrawn everytime so everytime it opens the buildings would be in new places
+- SVG is an image written as text then a render turns that into a PNG which is whats shipped in the addon
+- every png has the tile center at the same spot

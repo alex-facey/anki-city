@@ -42,8 +42,10 @@ def open_city_window():
 
 # function that opens the settings window
 def open_settings_window():
-    settings_window = SettingsWindow(mw)  
+    settings_window = SettingsWindow(mw)
     settings_window.exec()
+    # exec waits until the settings window closes, so redraw now in case the grid colours changed
+    refresh_city()
 
 
 mw.addonManager.setConfigAction(__name__, open_settings_window)

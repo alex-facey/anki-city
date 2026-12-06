@@ -1,5 +1,7 @@
 {
     "batch_size": 10,
     "distractions": ["Discord", "YouTube", "Spotify", "Netflix"],
-    "deep_focus_default": false
+    "deep_focus_default": false,
+    "tile_color": "#0b1020",
+    "grid_line_color": "#00c8ff"
 }

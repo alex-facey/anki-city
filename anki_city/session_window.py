@@ -23,7 +23,10 @@ class SessionWindow(QDialog):
 
         # building type widget
         self.building_type = QComboBox(self)
-        self.building_type.addItems(["Nexus Tower", "Arasaka Spire", "Chrome Citadel"]) # add items to the list of strings
+        self.building_type.addItems([
+            "Nexus Tower", "Neon Spire", "Chrome Citadel", "Pulse Arcade", "Data Vault",
+            "Holo Plaza", "Volt Hotel", "Synth Lab", "Glitch Market", "Orbit Relay",
+        ]) # add items to the list of strings
         
         # deep focus checkbox widget
         self.deep_focus = QCheckBox("Deep Focus", self)
