@@ -21,7 +21,7 @@ Start a timed study session, choose a building type, and review cards. If I fini
 
 ### Phase 5: Polish and release
 - [x] Step 8: Custom settings window (batch size, distraction list, deep focus default) that opens from the Config button, plus help text explaining each setting within the window
-- [ ] Step 9: Real building art, README screenshot or GIF, `.ankiaddon` file, AnkiWeb upload, review doc
+- [x] Step 9: Real building art, README screenshot or GIF, `.ankiaddon` file, AnkiWeb upload, review doc
 
 ## How I'm using AI
 

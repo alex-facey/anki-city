@@ -16,7 +16,9 @@ I've used Anki for school since first year, but I've always struggled to stick w
 *I'll update this section each time I work on it
 
 ## How to Run/Use
-1. Download the `.ankiaddon` file
-2. In Anki, go to Tools > Add-ons > Install from file... and pick it
+Windows only. Available on AnkiWeb: https://ankiweb.net/shared/info/138655194
+
+1. In Anki, go to Tools > Add-ons > Get Add-ons...
+2. Paste the code `138655194` and click OK
 3. Restart Anki
-4. Start a timed study session and review your cards to grow your city
+4. Start a timed study session from Tools > Anki City > Start Session and review your cards to grow your city
