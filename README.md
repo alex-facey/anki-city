@@ -13,7 +13,15 @@ I've used Anki for school since first year, but I've always struggled to stick w
 - Cyberpunk visual theme (neon, dark palette)
 
 ## What I Learned
-*I'll update this section each time I work on it
+
+- How Anki add-ons work: loading from `__init__.py`, adding a Tools menu with `QAction`, and reacting to Anki events with hooks like `reviewer_did_answer_card`
+- Building windows with Qt: layouts, widgets, signals and slots, and using `QTimer` for a countdown that doesn't block Anki
+- Drawing an isometric city with `QPainter`: turning grid positions into screen positions and drawing buildings back to front
+- Detecting the front window on Windows with `ctypes` and the Win32 API to power deep focus mode
+- Saving user data safely: per-profile JSON files so the city survives restarts and add-on updates, plus add-on config and a custom settings window
+- Planning and shipping a project in small steps: a written plan, one commit per step, and publishing the add-on on AnkiWeb
+
+My rough notes from each step are in [learningLog.md](learningLog.md).
 
 ## How to Run/Use
 Windows only. Available on AnkiWeb: https://ankiweb.net/shared/info/138655194
