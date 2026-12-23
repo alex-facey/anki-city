@@ -220,3 +220,4 @@ __marimo__/
 # Anki stores my personal add-on settings here, not code
 meta.json
 
+.claude/
